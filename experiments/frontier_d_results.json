@@ -1,0 +1,519 @@
+{
+  "D1_hypergraphs": {
+    "simplex_and_perturbation": {
+      "r=2": {
+        "norm_err": 0.0,
+        "gram_err": 0.0,
+        "centroid_err": 0.0,
+        "W_exact": 2.0,
+        "W_mc": 2.001852527895257,
+        "W_rel_err": 0.0009262639476284029,
+        "gap_r_minus_W": 0.0,
+        "cut_tests": {
+          "s=1": {
+            "aS_norm_sq": 1.0,
+            "expected_s(r-s)/(r-1)": 1.0,
+            "fd_deriv_t1e-4": -1.003891,
+            "exact_deriv": -1.0,
+            "deriv_rel_err": 0.003890592548017935,
+            "quad_rem_t0.05": -0.000195
+          }
+        }
+      },
+      "r=3": {
+        "norm_err": 2.220446049250313e-16,
+        "gram_err": 3.3306690738754696e-16,
+        "centroid_err": 0.0,
+        "W_exact": 2.598076211353316,
+        "W_mc": 2.5977463100549887,
+        "W_rel_err": 0.00012697906893019347,
+        "gap_r_minus_W": 0.401923788646684,
+        "cut_tests": {
+          "s=1": {
+            "aS_norm_sq": 1.0,
+            "expected_s(r-s)/(r-1)": 1.0,
+            "fd_deriv_t1e-4": -0.865676,
+            "exact_deriv": -0.866025,
+            "deriv_rel_err": 0.00040307797680673327,
+            "quad_rem_t0.05": 0.0002
+          },
+          "s=2": {
+            "aS_norm_sq": 1.0,
+            "expected_s(r-s)/(r-1)": 1.0,
+            "fd_deriv_t1e-4": -0.862384,
+            "exact_deriv": -0.866025,
+            "deriv_rel_err": 0.0042047983038511335,
+            "quad_rem_t0.05": 0.000365
+          }
+        }
+      },
+      "r=4": {
+        "norm_err": 2.220446049250313e-16,
+        "gram_err": 4.440892098500626e-16,
+        "centroid_err": 2.220446049250313e-16,
+        "W_exact": 2.9794292452682134,
+        "W_mc": 2.9780350372449993,
+        "W_rel_err": 0.00046794466605586273,
+        "gap_r_minus_W": 1.0205707547317866,
+        "cut_tests": {
+          "s=1": {
+            "aS_norm_sq": 1.0,
+            "expected_s(r-s)/(r-1)": 1.0,
+            "fd_deriv_t1e-4": -0.744123,
+            "exact_deriv": -0.744857,
+            "deriv_rel_err": 0.0009858007027305014,
+            "quad_rem_t0.05": 0.000388
+          },
+          "s=2": {
+            "aS_norm_sq": 1.333333333333,
+            "expected_s(r-s)/(r-1)": 1.333333333333,
+            "fd_deriv_t1e-4": -0.857183,
+            "exact_deriv": -0.860087,
+            "deriv_rel_err": 0.0033769753523394197,
+            "quad_rem_t0.05": 0.000392
+          },
+          "s=3": {
+            "aS_norm_sq": 1.0,
+            "expected_s(r-s)/(r-1)": 1.0,
+            "fd_deriv_t1e-4": -0.742233,
+            "exact_deriv": -0.744857,
+            "deriv_rel_err": 0.003523687005920004,
+            "quad_rem_t0.05": 0.000482
+          }
+        }
+      },
+      "r=5": {
+        "norm_err": 2.220446049250313e-16,
+        "gram_err": 4.440892098500626e-16,
+        "centroid_err": 1.1102230246251565e-16,
+        "W_exact": 3.259202829868977,
+        "W_mc": 3.2587593008021423,
+        "W_rel_err": 0.00013608513798828723,
+        "gap_r_minus_W": 1.7407971701310232,
+        "cut_tests": {
+          "s=1": {
+            "aS_norm_sq": 1.0,
+            "expected_s(r-s)/(r-1)": 1.0,
+            "fd_deriv_t1e-4": -0.651649,
+            "exact_deriv": -0.651841,
+            "deriv_rel_err": 0.00029417578486350983,
+            "quad_rem_t0.05": 0.0005
+          },
+          "s=2": {
+            "aS_norm_sq": 1.5,
+            "expected_s(r-s)/(r-1)": 1.5,
+            "fd_deriv_t1e-4": -0.795834,
+            "exact_deriv": -0.798338,
+            "deriv_rel_err": 0.003137214471486297,
+            "quad_rem_t0.05": 0.000498
+          },
+          "s=3": {
+            "aS_norm_sq": 1.5,
+            "expected_s(r-s)/(r-1)": 1.5,
+            "fd_deriv_t1e-4": -0.796322,
+            "exact_deriv": -0.798338,
+            "deriv_rel_err": 0.0025260087270152403,
+            "quad_rem_t0.05": 0.00045
+          },
+          "s=4": {
+            "aS_norm_sq": 1.0,
+            "expected_s(r-s)/(r-1)": 1.0,
+            "fd_deriv_t1e-4": -0.654711,
+            "exact_deriv": -0.651841,
+            "deriv_rel_err": 0.004402928641030211,
+            "quad_rem_t0.05": 0.00034
+          }
+        }
+      }
+    },
+    "fano_cut_norm_err": 1.7763568394002505e-15,
+    "grid3_cut_norm_err": 7.105427357601002e-15,
+    "selector_projection_Fano_to_P6_err": 0.0,
+    "expander_d24_min_balanced_hypercut": 11,
+    "expander_d24_min_balanced_selector_cut": 4,
+    "primal_vs_incidence_tw_separation": {
+      "family": "Single r-uniform hyperedge H_r = ([r], {[r]})",
+      "Delta_H": 1,
+      "inc_treewidth": 1,
+      "primal_treewidth": "r - 1 (unbounded)",
+      "component_order": "r (unbounded)",
+      "exact_formula_size": "O(r * q) -- strictly separates hypergraphs from graph Thm 7.1 when r is unbounded!"
+    }
+  },
+  "D2_polynomial_reductions": {
+    "Potts_q3_gadget_Z_K2_2_err": 3.552713678800501e-15,
+    "Matching_K4_char2_det_equals_M_sq": true,
+    "ABP_Perm_B6_ZP3_err": 2.220446049250313e-16,
+    "Symmetric_Haf_S8_equals_Perm_B4_err": 0.0,
+    "Symmetric_Det_S8_equals_Det_B4_sq_err": 1.6653345369377348e-16,
+    "Immanant_N6_ZP3_2_all_11_partitions": [
+      {
+        "lambda": [
+          6
+        ],
+        "dim": 1,
+        "chi_(4,1,1)": 1,
+        "nonzero_projection": true,
+        "identity_err": 2.220446049250313e-16
+      },
+      {
+        "lambda": [
+          5,
+          1
+        ],
+        "dim": 5,
+        "chi_(4,1,1)": 1,
+        "nonzero_projection": true,
+        "identity_err": 8.881784197001252e-16
+      },
+      {
+        "lambda": [
+          4,
+          2
+        ],
+        "dim": 9,
+        "chi_(4,1,1)": -1,
+        "nonzero_projection": true,
+        "identity_err": 0.0
+      },
+      {
+        "lambda": [
+          4,
+          1,
+          1
+        ],
+        "dim": 10,
+        "chi_(4,1,1)": 0,
+        "nonzero_projection": false,
+        "identity_err": 0.0
+      },
+      {
+        "lambda": [
+          3,
+          3
+        ],
+        "dim": 5,
+        "chi_(4,1,1)": -1,
+        "nonzero_projection": true,
+        "identity_err": 8.881784197001252e-16
+      },
+      {
+        "lambda": [
+          3,
+          2,
+          1
+        ],
+        "dim": 16,
+        "chi_(4,1,1)": 0,
+        "nonzero_projection": false,
+        "identity_err": 0.0
+      },
+      {
+        "lambda": [
+          3,
+          1,
+          1,
+          1
+        ],
+        "dim": 10,
+        "chi_(4,1,1)": 0,
+        "nonzero_projection": false,
+        "identity_err": 0.0
+      },
+      {
+        "lambda": [
+          2,
+          2,
+          2
+        ],
+        "dim": 5,
+        "chi_(4,1,1)": 1,
+        "nonzero_projection": true,
+        "identity_err": 8.881784197001252e-16
+      },
+      {
+        "lambda": [
+          2,
+          2,
+          1,
+          1
+        ],
+        "dim": 9,
+        "chi_(4,1,1)": 1,
+        "nonzero_projection": true,
+        "identity_err": 0.0
+      },
+      {
+        "lambda": [
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 5,
+        "chi_(4,1,1)": -1,
+        "nonzero_projection": true,
+        "identity_err": 8.881784197001252e-16
+      },
+      {
+        "lambda": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "dim": 1,
+        "chi_(4,1,1)": -1,
+        "nonzero_projection": true,
+        "identity_err": 1.1102230246251565e-16
+      }
+    ],
+    "Immanant_nonvanishing_cycle_scan": {
+      "N=5_k=4": {
+        "total_partitions": 7,
+        "nonvanishing_count": 4,
+        "vanishing_shapes": [
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            1,
+            1
+          ],
+          [
+            2,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "N=5_k=5": {
+        "total_partitions": 7,
+        "nonvanishing_count": 5,
+        "vanishing_shapes": [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            2,
+            1
+          ]
+        ]
+      },
+      "N=6_k=4": {
+        "total_partitions": 11,
+        "nonvanishing_count": 8,
+        "vanishing_shapes": [
+          [
+            4,
+            1,
+            1
+          ],
+          [
+            3,
+            2,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "N=6_k=5": {
+        "total_partitions": 11,
+        "nonvanishing_count": 5,
+        "vanishing_shapes": [
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "N=7_k=4": {
+        "total_partitions": 15,
+        "nonvanishing_count": 12,
+        "vanishing_shapes": [
+          [
+            5,
+            2
+          ],
+          [
+            4,
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "N=7_k=5": {
+        "total_partitions": 15,
+        "nonvanishing_count": 10,
+        "vanishing_shapes": [
+          [
+            5,
+            1,
+            1
+          ],
+          [
+            4,
+            2,
+            1
+          ],
+          [
+            4,
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "N=8_k=4": {
+        "total_partitions": 22,
+        "nonvanishing_count": 16,
+        "vanishing_shapes": [
+          [
+            5,
+            2,
+            1
+          ],
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            4,
+            2,
+            1,
+            1
+          ],
+          [
+            3,
+            3,
+            2
+          ],
+          [
+            3,
+            3,
+            1,
+            1
+          ],
+          [
+            3,
+            2,
+            1,
+            1,
+            1
+          ]
+        ]
+      },
+      "N=8_k=5": {
+        "total_partitions": 22,
+        "nonvanishing_count": 15,
+        "vanishing_shapes": [
+          [
+            6,
+            2
+          ],
+          [
+            5,
+            1,
+            1,
+            1
+          ],
+          [
+            4,
+            3,
+            1
+          ],
+          [
+            4,
+            2,
+            1,
+            1
+          ],
+          [
+            4,
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            3,
+            2,
+            2,
+            1
+          ],
+          [
+            2,
+            2,
+            1,
+            1,
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "runtime_seconds": 2.421
+}

@@ -1,0 +1,28 @@
+# Phase 3 Escalation Gate — Candidate Scorecard & Selection
+
+All four Phase 2 discovery frontiers inside [experiments/](file:///C:/Users/Dell/.gemini/antigravity/scratch/ai-math-synthesis/euclidean-tensors/experiments) were audited against [LIVE_PULSE.md](file:///C:/Users/Dell/.gemini/antigravity/scratch/ai-math-synthesis/euclidean-tensors/lit/LIVE_PULSE.md) for novelty (Nov 24–27, 2026 anti-scoop), mathematical significance, calibration accuracy, and clean Lean 4 formalizability under strict `[T1]` / `[T2]` / `[T3]` epistemic quarantine.
+
+## Candidate Evaluation Matrix
+
+| Rank | Candidate & Source Script | Novelty (Anti-Scoop) | Impact & Surprise | Lean 4 Cleanliness (`[T1]` Core) | Composite | Decision |
+| :---: | :--- | :---: | :---: | :---: | :---: | :--- |
+| **1** | **Sharp Six-Party `CAT(0)` Minimax Theorem** (`A2` + `A3` in [frontier_a_subadditivity.py](file:///C:/Users/Dell/.gemini/antigravity/scratch/ai-math-synthesis/euclidean-tensors/experiments/frontier_a_subadditivity.py)):<br>• Beats OpenAI `Lem 12.2` ($31/16 = 1.9375$) unconditionally across ALL `CAT(0)` spaces: $H^*(r) = 1 + \frac{\sqrt{r^2+r+1}}{1+r}$ (`(4+√13)/4 ≈ 1.901388` at $r=1/3$, rational plug-in `135/71`; global min `(2+√3)/2 ≈ 1.866025` at $r=1$, rational `28/15`).<br>• **Zero CAT(0)-vs-Euclidean gap:** matching 6-point planar $\mathbb{R}^2$ witness proves exact optimality.<br>• Exhaustive $k=4,5$ Section-13 packability minimality (`k=6` is minimal for $H<2$); bonus `[T1]` CAT(0) Fermat–Torricelli equilateral bound (`≥ √3`).<br>• `[T3]` downstream `EuclideanPriceAxioms` plug-in into `Thm 12.1` + `Thm 4.3`. | **10/10** | **9.5/10** | **10/10** | **9.8/10** | **WINNER — ESCALATE TO LEAN 4** |
+| **2** | **Odd-Cycle vs Even-Cycle Asymptotic Rank Bifurcation & Fubini Flat No-Go** ([frontier_b_exponents.py](file:///C:/Users/Dell/.gemini/antigravity/scratch/ai-math-synthesis/euclidean-tensors/experiments/frontier_b_exponents.py)):<br>• $C_{2m}(n)$ exact rank $= n^{2m}$ vs $C_{2m+1}(n)$ tripod gap $49/12 > 4$ ($C_5$), $121/20 > 6$ ($C_7$), $+1/4$ on odd cliques $K_{2m+1}$ ($[T3]$ on rectangular $\omega$). | **8.5/10** | **8/10** | **7.5/10** | **8.0/10** | Keep in discovery record |
+| **3** | **Qutrit ($\mathbb{F}_3$) Stabilizer Rank & CAT(0) Fermat–Torricelli Gadget** ([frontier_c_quantum.py](file:///C:/Users/Dell/.gemini/antigravity/scratch/ai-math-synthesis/euclidean-tensors/experiments/frontier_c_quantum.py)):<br>• Exact $\chi(|W_3\rangle)=2$, $\chi(|S_3\rangle^{\otimes 2})=2$, $\chi(|T_3\rangle^{\otimes 2})=3$; upgrades `arXiv:2605.28586` to $3^{\Omega(m)}$ under `[T3]` `Thm 3.1(2),(4)`. | **9/10** | **8.5/10** | **7/10** | **8.2/10** | Extract clean `[T1]` CAT(0) Fermat–Torricelli triangle bound alongside #1 |
+| **4** | **Hypergraph Orthogonal-Simplex No-Go ($W(S_{r-1}) < r$), Primal-vs-Incidence Treewidth Separation & ABP Immanant Identity** ([frontier_d_valiant.py](file:///C:/Users/Dell/.gemini/antigravity/scratch/ai-math-synthesis/euclidean-tensors/experiments/frontier_d_valiant.py)):<br>• Sharp no-go for naive hypergraph `Lem 3.2`, $H_r$ separation from graph `Thm 7.1`, and $\mathrm{Imm}_\lambda$ cycle-type isolation ($N^{\Omega(\log\log N)}$). | **9/10** | **8.5/10** | **6.5/10** | **8.0/10** | Keep in discovery record |
+
+## Architecture of Phase 3 Formalization (`euclidean-tensors/lean/`)
+
+1. **`[T1-Unconditional]` Core (`EuclideanTensors/CATZeroSubadditivity.lean`):**
+   - Self-contained `CATZeroSpace` structure capturing metric space + geodesic interpolation `[x,y]_s` satisfying `(4.4)` $d(z,[x,y]_s)^2 \le (1-s)d(z,x)^2 + s\,d(z,y)^2 - s(1-s)d(x,y)^2$ and geodesic convexity `(3.4)` $d([a,b]_s,[c,e]_s) \le (1-s)d(a,c) + s\,d(b,e)$ (`[propext, Classical.choice, Quot.sound]` only).
+   - Unconditional `[T1]` instance `RealInnerProduct.toCATZeroSpace` showing every real inner-product / Euclidean space $\mathbb{R}^d$ satisfies `CATZeroSpace`.
+   - Theorem `cat0_six_party_sharp` (general $r > 0$, exact closed-form $H^*(r) = 1 + \frac{\sqrt{r^2+r+1}}{1+r}$), plus sharp rational instantiations:
+     - `cat0_six_party_rat_one_third`: **`135/71 < 31/16`** at $r = 1/3$ (directly tightening OpenAI `Lem 12.2`).
+     - `cat0_six_party_rat_one`: **`28/15`** at $r = 1$ (global rational bound below $1.867$).
+     - `cat0_six_party_opt_one`: exact optimal **`(2 + √3)/2`** at $r = 1$.
+   - Theorem `euclidean_six_party_lower_bound`: explicit 6-point planar $\mathbb{R}^2$ witness (rational/algebraic coordinates) proving that for **every** symmetric weight assignment $(q_1, q_2, q_3, q_4) \ge 0$ summing to $1 + r$, there exists a 6-point Euclidean configuration realizing ratio $\ge H^*(r)$ (`135/71` cannot even beat $H^*(r)$ anywhere below `H*(r)`!).
+   - Bonus `[T1]` geometry theorem `cat0_equilateral_fermat_torricelli`: $\sum_{i=1}^3 d(p, v_i)^2 \ge 1$ and $\sum_{i=1}^3 d(p, v_i) \ge \sqrt{3}$ for every unit-side triangle in any `CATZeroSpace` (from Frontier C).
+   - Bonus `[T1]` finite classification `four_party_unconstrained_switching` (the 4-point CAT(0) motif achieving $H=1$ at $r=1$) and packability obstruction on 4-party switching layouts.
+2. **`[T3-Axiomatized-Interface]` Downstream Network Bridge (`EuclideanTensors/EuclideanPriceBridge.lean`):**
+   - Explicitly isolates OpenAI's unformalized Nov 24 theorems (`Thm 4.3` Hadamard spectral embedding and `Thm 12.1` fixed-motif tensor conversion) in `structure EuclideanPriceAxioms`.
+   - Derives the tightened compressed-motif energy theorem with rate $H' > 135/71$ (at $r=1/3$) and $H' > (2 + \sqrt{3})/2$ (at $r=1$) strictly improving OpenAI's $31/16$ threshold, clearly tagged `[T3-Axiomatized-Interface]`.

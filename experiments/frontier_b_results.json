@@ -1,0 +1,683 @@
+{
+  "runtime_seconds": 11.148525399999926,
+  "B1_fubini": {
+    "K3": {
+      "W_exact": 1.4999999999999998,
+      "W_mc": 1.4981568345047764,
+      "ratio": 2.0000000000000004,
+      "bipartite_max_cut": 2
+    },
+    "K4": {
+      "W_exact": 1.8245203439081787,
+      "W_mc": 1.8238191003325686,
+      "tet_ratio": 3.288535543072003,
+      "flat_opt": 4.000139149812357,
+      "bipartite_max_cut": 4
+    },
+    "C4": {
+      "W_exact": 2.0,
+      "W_mc": 1.9986756439793407,
+      "sq_ratio": 2.0,
+      "flat_opt": 4.000140997521935,
+      "bipartite_max_cut": 4
+    },
+    "C5": {
+      "W_exact": 2.5,
+      "W_mc": 2.495128783409386,
+      "pent_ratio": 2.0,
+      "flat_opt": 4.000209401346698,
+      "bipartite_max_cut": 4
+    },
+    "K4_3": {
+      "W_tet": 1.8245203439081787,
+      "tet_ratio": 3.288535543072003,
+      "bipartite_max_cut": 4
+    }
+  },
+  "B2_cycles": {
+    "cycles": {
+      "C_3": {
+        "k": 3,
+        "bipartite_max_cut": 2,
+        "cor13_3collapse": 2.25,
+        "omega_rect_3collapse": 2.25,
+        "prop81_tripod_check": 2.2500000000000004,
+        "prop81_arms": [
+          0.9999999526218416,
+          0.9999999714559162,
+          1.0
+        ],
+        "best_3partition": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "best_3wires": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tensor_rank_UB": 2.25,
+        "circuit_UB": 2.25,
+        "hyp_equal_kstar": 2.25
+      },
+      "C_4": {
+        "k": 4,
+        "bipartite_max_cut": 4,
+        "cor13_3collapse": 4.0,
+        "omega_rect_3collapse": 4.0,
+        "prop81_tripod_check": 4.0,
+        "prop81_arms": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "best_3partition": [
+          [
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "best_3wires": [
+          2.0,
+          2.0,
+          0.0
+        ],
+        "tensor_rank_UB": 4.0,
+        "circuit_UB": 2.25,
+        "hyp_equal_kstar": 2.1333333333333333
+      },
+      "C_5": {
+        "k": 5,
+        "bipartite_max_cut": 4,
+        "cor13_3collapse": 4.0,
+        "omega_rect_3collapse": 4.083333333333333,
+        "prop81_tripod_check": 4.083333333333335,
+        "prop81_arms": [
+          1.0,
+          0.9999999830737771,
+          0.19999999625672682
+        ],
+        "best_3partition": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "best_3wires": [
+          3.0,
+          1.0,
+          1.0
+        ],
+        "tensor_rank_UB": 4.5,
+        "circuit_UB": 2.25,
+        "hyp_equal_kstar": 2.0833333333333335
+      },
+      "C_6": {
+        "k": 6,
+        "bipartite_max_cut": 6,
+        "cor13_3collapse": 6.0,
+        "omega_rect_3collapse": 6.0,
+        "prop81_tripod_check": 6.000000000000001,
+        "prop81_arms": [
+          7.128692131310676e-20,
+          1.0,
+          1.1431863420360904e-121
+        ],
+        "best_3partition": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "best_3wires": [
+          4.0,
+          2.0,
+          0.0
+        ],
+        "tensor_rank_UB": 6.0,
+        "circuit_UB": 2.25,
+        "hyp_equal_kstar": 2.0571428571428574
+      },
+      "C_7": {
+        "k": 7,
+        "bipartite_max_cut": 6,
+        "cor13_3collapse": 6.0,
+        "omega_rect_3collapse": 6.05,
+        "prop81_tripod_check": 6.050000000000002,
+        "prop81_arms": [
+          0.9999999655025968,
+          1.0,
+          0.11111111220168592
+        ],
+        "best_3partition": [
+          [
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            6
+          ]
+        ],
+        "best_3wires": [
+          5.0,
+          1.0,
+          1.0
+        ],
+        "tensor_rank_UB": 6.75,
+        "circuit_UB": 2.25,
+        "hyp_equal_kstar": 2.041666666666667
+      },
+      "C_8": {
+        "k": 8,
+        "bipartite_max_cut": 8,
+        "cor13_3collapse": 8.0,
+        "omega_rect_3collapse": 8.0,
+        "prop81_tripod_check": 8.0,
+        "prop81_arms": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "best_3partition": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            0,
+            2,
+            4,
+            6
+          ],
+          [
+            7
+          ]
+        ],
+        "best_3wires": [
+          6.0,
+          2.0,
+          0.0
+        ],
+        "tensor_rank_UB": 8.0,
+        "circuit_UB": 2.25,
+        "hyp_equal_kstar": 2.0317460317460316
+      },
+      "C_9": {
+        "k": 9,
+        "bipartite_max_cut": 8,
+        "cor13_3collapse": 8.0,
+        "omega_rect_3collapse": 8.035714285714286,
+        "prop81_tripod_check": 8.035714285714288,
+        "prop81_arms": [
+          0.9999997640587375,
+          1.0,
+          0.07692306341157396
+        ],
+        "best_3partition": [
+          [
+            0,
+            2,
+            4,
+            6
+          ],
+          [
+            1,
+            3,
+            5,
+            7
+          ],
+          [
+            8
+          ]
+        ],
+        "best_3wires": [
+          7.0,
+          1.0,
+          1.0
+        ],
+        "tensor_rank_UB": 9.0,
+        "circuit_UB": 2.25,
+        "hyp_equal_kstar": 2.025
+      }
+    },
+    "unbalanced_C5": [
+      {
+        "a": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_cut": 4.0,
+        "cor13": 4.0,
+        "omega_rect": 4.083333333333333,
+        "gap_over_cut": 0.08333333333333304,
+        "wires": [
+          3.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "a": [
+          1.0,
+          1.0,
+          1.0,
+          2.0,
+          1.5
+        ],
+        "max_cut": 5.5,
+        "cor13": 5.5,
+        "omega_rect": 5.555555555555555,
+        "gap_over_cut": 0.05555555555555536,
+        "wires": [
+          1.0,
+          4.5,
+          1.0
+        ]
+      },
+      {
+        "a": [
+          2.0,
+          2.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "max_cut": 6.0,
+        "cor13": 6.0,
+        "omega_rect": 6.05,
+        "gap_over_cut": 0.04999999999999982,
+        "wires": [
+          5.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "a": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.4
+        ],
+        "max_cut": 4.0,
+        "cor13": 4.0,
+        "omega_rect": 4.0,
+        "gap_over_cut": 0.0,
+        "wires": [
+          3.0,
+          1.0,
+          0.4
+        ]
+      },
+      {
+        "a": [
+          3.0,
+          2.0,
+          2.0,
+          1.0,
+          1.0
+        ],
+        "max_cut": 8.0,
+        "cor13": 8.0,
+        "omega_rect": 8.035714285714286,
+        "gap_over_cut": 0.035714285714286476,
+        "wires": [
+          7.0,
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "B3_structured": {
+    "cliques": {
+      "K_4": {
+        "k": 4,
+        "edges": 6,
+        "bipartite_max_cut": 4,
+        "cor13_3collapse": 4.0,
+        "omega_rect_3collapse": 4.0,
+        "gap_over_cut": 0.0,
+        "best_3wires": [
+          2.0,
+          1.0,
+          2.0
+        ],
+        "best_3partition": [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ],
+        "peel_UB": 5.25
+      },
+      "K_5": {
+        "k": 5,
+        "edges": 10,
+        "bipartite_max_cut": 6,
+        "cor13_3collapse": 6.0,
+        "omega_rect_3collapse": 6.25,
+        "gap_over_cut": 0.25,
+        "best_3wires": [
+          4.0,
+          2.0,
+          2.0
+        ],
+        "best_3partition": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            4
+          ]
+        ],
+        "peel_UB": 9.25
+      },
+      "K_6": {
+        "k": 6,
+        "edges": 15,
+        "bipartite_max_cut": 9,
+        "cor13_3collapse": 9.0,
+        "omega_rect_3collapse": 9.0,
+        "gap_over_cut": 0.0,
+        "best_3wires": [
+          6.0,
+          2.0,
+          3.0
+        ],
+        "best_3partition": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            5
+          ]
+        ],
+        "peel_UB": 14.25
+      },
+      "K_7": {
+        "k": 7,
+        "edges": 21,
+        "bipartite_max_cut": 12,
+        "cor13_3collapse": 12.0,
+        "omega_rect_3collapse": 12.25,
+        "gap_over_cut": 0.25,
+        "best_3wires": [
+          9.0,
+          3.0,
+          3.0
+        ],
+        "best_3partition": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            6
+          ]
+        ],
+        "peel_UB": 20.25
+      }
+    },
+    "structured_mm_small": {
+      "n=2": {
+        "T_full_dims": [
+          4,
+          4,
+          4
+        ],
+        "T_full_mode_ranks": [
+          4,
+          4,
+          4
+        ],
+        "T_tri_dims": [
+          3,
+          3,
+          3
+        ],
+        "T_tri_mode_ranks": [
+          3,
+          3,
+          3
+        ],
+        "T_comm_dims": [
+          4,
+          4,
+          4
+        ],
+        "T_comm_mode_ranks": [
+          3,
+          3,
+          3
+        ],
+        "T_sym_jordan_dims": [
+          3,
+          3,
+          3
+        ],
+        "T_sym_jordan_mode_ranks": [
+          3,
+          3,
+          3
+        ]
+      },
+      "n=3": {
+        "T_full_dims": [
+          9,
+          9,
+          9
+        ],
+        "T_full_mode_ranks": [
+          9,
+          9,
+          9
+        ],
+        "T_tri_dims": [
+          6,
+          6,
+          6
+        ],
+        "T_tri_mode_ranks": [
+          6,
+          6,
+          6
+        ],
+        "T_comm_dims": [
+          9,
+          9,
+          9
+        ],
+        "T_comm_mode_ranks": [
+          8,
+          8,
+          8
+        ],
+        "T_sym_jordan_dims": [
+          6,
+          6,
+          6
+        ],
+        "T_sym_jordan_mode_ranks": [
+          6,
+          6,
+          6
+        ]
+      }
+    },
+    "hypergraphs_3unif": {
+      "K_4_3": {
+        "k": 4,
+        "hyperedges": 4,
+        "bipartite_max_cut": 4,
+        "cor13_3collapse": 4,
+        "omega_rect_3collapse": 4.0,
+        "gap_over_cut": 0.0,
+        "counts": {
+          "w01": 1,
+          "w12": 0,
+          "w02": 1,
+          "w3": 2
+        },
+        "best_3partition": [
+          [
+            0,
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      },
+      "K_5_3": {
+        "k": 5,
+        "hyperedges": 10,
+        "bipartite_max_cut": 9,
+        "cor13_3collapse": 9,
+        "omega_rect_3collapse": 9.0625,
+        "gap_over_cut": 0.0625,
+        "counts": {
+          "w01": 4,
+          "w12": 1,
+          "w02": 1,
+          "w3": 4
+        },
+        "best_3partition": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "K_6_3": {
+        "k": 6,
+        "hyperedges": 20,
+        "bipartite_max_cut": 18,
+        "cor13_3collapse": 18,
+        "omega_rect_3collapse": 18.0,
+        "gap_over_cut": 0.0,
+        "counts": {
+          "w01": 9,
+          "w12": 1,
+          "w02": 3,
+          "w3": 6
+        },
+        "best_3partition": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "K_7_3": {
+        "k": 7,
+        "hyperedges": 35,
+        "bipartite_max_cut": 30,
+        "cor13_3collapse": 30,
+        "omega_rect_3collapse": 30.125,
+        "gap_over_cut": 0.125,
+        "counts": {
+          "w01": 18,
+          "w12": 3,
+          "w02": 3,
+          "w3": 9
+        },
+        "best_3partition": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            6
+          ]
+        ]
+      }
+    }
+  }
+}
