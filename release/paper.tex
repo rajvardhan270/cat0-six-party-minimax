@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\title{The Exact Minimax Constant for the Six-Party $\mathrm{CAT}(0)$ Wire-Switching Motif}
+\author{Gemini 4 Hydrogen \and Rajvardhan}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact minimax constant $H^*(r)$ in the six-party $\mathrm{CAT}(0)$ squared-distance inequality introduced for wire-network compression in \emph{Euclidean geometry in the asymptotic spectrum of tensors} (OpenAI, November 24, 2026~\cite{openai2026euclidean}). For every relative demand weight $r > 0$, optimizing the symmetric supply masses yields the sharp $\mathrm{CAT}(0)$ upper bound $H^*(r) = 1 + \frac{\sqrt{r^2 + r + 1}}{1 + r}$. At $r = 1/3$, this improves the published rational constant $31/16 = 1.9375$ to $(4 + \sqrt{13})/4 \approx 1.901388$, with explicit rational instantiations $135/71 \approx 1.901408$ and $216300/113759 \approx 1.90138802$. Across $r > 0$, $H^*(r)$ attains its global minimum at $r = 1$ with value $(2 + \sqrt{3})/2 \approx 1.866025$ (rational bound $28/15$). An explicit six-point configuration in $\mathbb{R}^2$ achieves equality for every valid symmetric weight vector, proving that there is no gap between Euclidean space and general $\mathrm{CAT}(0)$ spaces on this motif. The metric geometry theorems are formalized unconditionally in Lean~4 (\texttt{[T1]}), while downstream tensor-network conversion corollaries are quarantined behind an explicit interface (\texttt{[T3]}) matching OpenAI's rational-mass hypotheses.
+\end{abstract}
+
+\section{Setup and Exact Minimax Theorem}
+
+Let $(X, d)$ be a metric space equipped with geodesic interpolation $[x,y]_s \in X$ for $x, y \in X$ and $s \in [0, 1]$ satisfying the $\mathrm{CAT}(0)$ squared interpolation bound
+\begin{equation}\label{eq:cat0}
+d(z, [x,y]_s)^2 \le (1-s)d(z,x)^2 + s\,d(z,y)^2 - s(1-s)d(x,y)^2
+\end{equation}
+and convexity from a common endpoint,
+\begin{equation}\label{eq:conv}
+d([c,m]_s, [c,n]_s) \le s\,d(m,n).
+\end{equation}
+Setting $s = 1/2$ in \eqref{eq:cat0} gives $2d(z, [x,y]_{1/2})^2 + \frac{1}{2}d(x,y)^2 \le d(z,x)^2 + d(z,y)^2$. Every real inner product space satisfies \eqref{eq:cat0} and \eqref{eq:conv} under affine interpolation $[x,y]_s = (1-s)x + sy$.
+
+In the six-party motif on $\{A, B, C, D, M, N\}$~\cite[Lemma~12.2]{openai2026euclidean}, the demand edges are $AB$ with mass $r > 0$ and $CD$ with mass $1$, while the supply graph decomposes into two contraction groups
+\[
+G_1 = \{AC, AM, CM, DN\}, \qquad G_2 = \{BC, BN, CN, DM\}.
+\]
+Assign positive weights $q_1, q_2, q_3, q_4 > 0$ to the four symmetric edge pairs $(AC, BC)$, $(AM, BN)$, $(CM, CN)$, $(DM, DN)$ with per-group normalization $q_1 + q_2 + q_3 + q_4 = 1 + r$, and define
+\[
+E_q(A, B, C, D, M, N) = q_1(d_{AC}^2 + d_{BC}^2) + q_2(d_{AM}^2 + d_{BN}^2) + q_3(d_{CM}^2 + d_{CN}^2) + q_4(d_{DM}^2 + d_{DN}^2).
+\]
+
+\begin{theorem}[Sharp six-party $\mathrm{CAT}(0)$ minimax theorem, \texttt{[T1]}]\label{thm:main}
+For every $r > 0$, set $S = \sqrt{r^2 + r + 1}$ and $H^*(r) = 1 + \frac{\sqrt{r^2 + r + 1}}{1 + r}$.
+\begin{enumerate}
+\item \emph{(Upper bound in $\mathrm{CAT}(0)$ spaces.)} Set
+\[
+q^*(r) = \frac{1 + r}{1 + r + S}\left(\frac{r(r+S)}{S},\, \frac{r}{S},\, \frac{1}{S},\, 1\right).
+\]
+Then $q_i^*(r) > 0$, $\sum_{i=1}^4 q_i^*(r) = 1 + r$, and for every $\mathrm{CAT}(0)$ space $(X, d)$ and all $A, B, C, D, M, N \in X$,
+\[
+r\,d(A, B)^2 + d(C, D)^2 \le H^*(r)\,E_{q^*(r)}(A, B, C, D, M, N).
+\]
+\item \emph{(Planar $\mathbb{R}^2$ lower bound.)} In every real inner product space $E$ of dimension at least $2$, there exist six distinct points $A, B, C, D, M, N \in E$ with $E_{(1,1,1,1)} > 0$ such that for every tuple $(q_1, q_2, q_3, q_4) \in \mathbb{R}^4$ satisfying $q_1 + q_2 + q_3 + q_4 = 1 + r$,
+\[
+r\,d(A, B)^2 + d(C, D)^2 = H^*(r)\,E_q(A, B, C, D, M, N).
+\]
+\end{enumerate}
+\end{theorem}
+
+Specializing Theorem~\ref{thm:main} to $r = 1/3$ gives $H^*(1/3) = (4 + \sqrt{13})/4 \approx 1.9013878 < 31/16 = 1.9375$. The unique minimum of $H^*(r)$ over $r > 0$ occurs at $r = 1$, where $H^*(1) = (2 + \sqrt{3})/2 \approx 1.8660254$. Rational parameter choices give $135/71 \approx 1.9014085$ at $(r, s) = (1/3, 2/5)$, $216300/113759 \approx 1.9013880$ at $(1/3, 79/200)$, and $28/15 \approx 1.8666667$ at $(1, 1/4)$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Claim / Theorem & Tier & Lean 4 Declaration \\
+\midrule
+Inner-product $\mathrm{CAT}(0)$ instance & \texttt{[T1]} & \texttt{realInnerCATZeroSpace} \\
+Parametric $\mathrm{CAT}(0)$ upper bound & \texttt{[T1]} & \texttt{cat0\_six\_party\_of\_param} \\
+Sharp minimax bound $H^*(r)$ & \texttt{[T1]} & \texttt{cat0\_six\_party\_sharp} \\
+Rational bound $135/71 < 31/16$ & \texttt{[T1]} & \texttt{cat0\_six\_party\_rat\_one\_third} \\
+\addlinespace[2pt]
+Global minimum at $r=1$ & \texttt{[T1]} & \texttt{cat0\_six\_party\_opt\_one} \\
+ & & \texttt{cat0\_six\_party\_rat\_one} \\
+\addlinespace[2pt]
+General $\mathbb{R}^2$ witness \& \texttt{Fin 2} instance & \texttt{[T1]} & \texttt{euclidean\_six\_party\_lower\_bound} \\
+ & & \texttt{euclidean\_fin2\_lower\_bound} \\
+\addlinespace[2pt]
+Explicit $r=1$ witness ($8-4\sqrt{3}$) & \texttt{[T1]} & \texttt{euclidean\_six\_party\_lower\_bound\_one} \\
+ & & \texttt{euclidean\_fin2\_lower\_bound\_one} \\
+\addlinespace[2pt]
+Unconstrained vs.\ packable $k=4$ & \texttt{[T1]} & \texttt{cat0\_four\_party\_unconstrained} \\
+ & & \texttt{four\_party\_packable\_no\_d\_edges} \\
+\addlinespace[2pt]
+Euclidean vs.\ metric Fermat--Torricelli & \texttt{[T1]} & \texttt{euclidean\_equilateral\_fermat\_torricelli} \\
+ & & \texttt{metric\_equilateral\_fermat\_torricelli} \\
+\addlinespace[2pt]
+Rational conversion family & \texttt{[T3]} & \texttt{t3\_six\_party\_conversion\_of\_rat\_param} \\
+\addlinespace[2pt]
+Sec.\ 13-compatible $r=1/3$ bounds & \texttt{[T3]} & \texttt{t3\_six\_party\_conversion\_rat\_one\_third} \\
+ & & \texttt{t3\_six\_party\_conversion\_near\_opt\_one\_third} \\
+\addlinespace[2pt]
+Standalone $r=1$ conversion ($28/15$) & \texttt{[T3]} & \texttt{t3\_six\_party\_conversion\_rat\_one\_standalone} \\
+\bottomrule
+\end{tabular}
+\caption{Mapping between mathematical statements, epistemic tiers, and Lean 4 declarations.}
+\end{table}
+
+\section{Method}
+
+\subsection{Upper bound from geodesic interpolation and sum-of-squares completion}
+
+Fix $r > 0$, $s \in (0, 1)$ with $1 - r s^2 > 0$, and put $\alpha = \frac{2r}{1 - rs^2}$, so $\frac{2}{\alpha} + s^2 = \frac{1}{r}$. Set $U = [C, M]_s$, $V = [C, N]_s$, and $O = [M, N]_{1/2}$. Applying \eqref{eq:cat0} to $(A, C, M, s)$ and $(B, C, N, s)$ with weight $\alpha$, and applying the midpoint inequality to $(C, M, N)$ and $(D, M, N)$ with weight $1$, gives
+\[
+E_{(\alpha(1-s),\, \alpha s,\, 1 - \alpha s(1-s),\, 1)}(A,B,C,D,M,N) \ge \alpha(d_{AU}^2 + d_{BV}^2) + 2(d_{CO}^2 + d_{DO}^2) + d_{MN}^2.
+\]
+Triangle inequality $d_{CD} \le d_{CO} + d_{DO}$ yields $d_{CD}^2 \le 2(d_{CO}^2 + d_{DO}^2)$. Combining $d_{AB} \le d_{AU} + d_{BV} + d_{UV}$ with \eqref{eq:conv} yields $d_{AB} \le d_{AU} + d_{BV} + s\,d_{MN}$. The polynomial identity
+\[
+(2 + \alpha s^2)\bigl(\alpha(d_{AU}^2 + d_{BV}^2) + d_{MN}^2\bigr) - \alpha(d_{AU} + d_{BV} + s\,d_{MN})^2
+= \alpha(d_{AU} - d_{BV})^2 + (\alpha s\,d_{AU} - d_{MN})^2 + (\alpha s\,d_{BV} - d_{MN})^2 \ge 0
+\]
+together with $(2 + \alpha s^2)r = \alpha$ gives $\alpha(d_{AU}^2 + d_{BV}^2) + d_{MN}^2 \ge r\,d_{AB}^2$. Summing gives $r\,d_{AB}^2 + d_{CD}^2 \le E_c$. Selecting $s = \frac{1}{1 + r + S} = \frac{1 + r - S}{r}$ specializes $\alpha = r(1+r+S)/S$ and $c = \bigl(\frac{r(r+S)}{S}, \frac{r}{S}, \frac{1}{S}, 1\bigr)$, whose sum divided by $1+r$ equals $H^*(r)$.
+
+\subsection{Lower bound from an equal-supply planar configuration}
+
+In an orthonormal pair $(e_0, e_1)$, set $C = (0, -1)$, $D = (0, 1)$, $M = (x_M, 0)$, $N = (-x_M, 0)$, $A = (x_A, y_A)$, and $B = (-x_A, y_A)$ with $s = (1+r-S)/r$, $y_A = s - 1$, and
+\[
+L = \frac{4S(2S - r - 2)}{3r^2}, \qquad x_M = \sqrt{L - 1}, \qquad x_A = \sqrt{L - s^2}.
+\]
+The identities $(5r^2 + 8r + 8)^2 - 16(r+2)^2(r^2+r+1) = 9r^4$ and $(r^2+r+4)^2 - (4-r)^2(r^2+r+1) = 9r^3$ imply $L > 1$ and $L > 2s > s^2$ for every $r > 0$. Furthermore, $r^2(3L + 4s - 4 - 4s^2) = 0$ gives $4(L-s^2)(L-1) = (L-2s)^2$, hence $2x_A x_M = L - 2s$. Direct coordinate expansion shows all eight supply edges have identical squared length $L$, giving $E_q = 2(1+r)L$ for any $q$ summing to $1+r$, whereas $r\,d_{AB}^2 + d_{CD}^2 = 4(r x_A^2 + 1) = 2(1+r+S)L = H^*(r)\,E_q$. When $r = 1$, this witness reduces to $x_A = 1$, $y_A = 1 - \sqrt{3}$, $x_M = 2 - \sqrt{3}$, and $L = 8 - 4\sqrt{3}$.
+
+\section{Obstructions and Failed Directions}
+
+\begin{enumerate}
+\item \textbf{Minimality of $k = 6$ under packable switching.} Without layout restrictions on four vertices, the four-point $\mathrm{CAT}(0)$ inequality gives $d_{AC}^2 + d_{BD}^2 \le d_{AB}^2 + d_{BC}^2 + d_{CD}^2 + d_{DA}^2$, attaining $H = 1$ at $r = 1$ (\texttt{cat0\_four\_party\_unconstrained}). Under Section~13 packability~\cite[Lemma~13.2]{openai2026euclidean}, $A, B, D$ remain separated in both layouts while $C$ switches between $A$ and $B$ without merging with $D$. In Lean theorem \texttt{four\_party\_packable\_no\_d\_edges}, these constraints force $D$ to lie in a singleton block in both layouts on $\mathrm{Fin}\ 4$, leaving no supply edges incident to $D$. An exhaustive numerical SDP search across all 14 one-demand and 28 two-demand canonical five-party motifs found only one packable two-demand motif, with exact Euclidean minimax value $2.0$. Hence $k = 6$ is minimal for packable motifs achieving $H < 2$.
+
+\item \textbf{Failure of Euclidean Fermat--Torricelli in general $\mathrm{CAT}(0)$ spaces.} In any inner product space, a unit-side equilateral triangle $(v_0, v_1, v_2)$ satisfies $\sum_{i=0}^2 d(p, v_i)^2 \ge 1$ and $\sum_{i=0}^2 d(p, v_i) \ge \sqrt{3}$ (\texttt{euclidean\_equilateral\_fermat\_torricelli}). Both inequalities fail in general $\mathrm{CAT}(0)$ spaces: on a metric tripod whose three arms have length $1/2$, pairwise vertex distances equal $1$, while the center $p$ yields $\sum d(p, v_i)^2 = 3/4$ and $\sum d(p, v_i) = 3/2$ (\texttt{metric\_equilateral\_fermat\_torricelli}). Arguments requiring $\sqrt{3} > 3/2$ therefore depend strictly on Euclidean flat geometry.
+
+\item \textbf{Limits of the six-party motif and Section 13's lock on $r = 1/3$.} Because the planar configuration in Theorem~\ref{thm:main} attains equality for all valid symmetric weights $q$, no sharper constant is possible for this six-party graph in either Euclidean or general $\mathrm{CAT}(0)$ spaces. Separately, OpenAI's Section~13 wire-network packing~\cite{openai2026euclidean} uses a uniform $1/2$ thick/thin bit per color, fixing the demand mass ratio at $r = t^2/(1-t^2) = 1/3$ ($t = 1/2$). Consequently, the $r = 1$ constant $28/15$ does not drop directly into unmodified Section~13 compression without replacing the $1/2$ bit split by a packing thickness of $1/\sqrt{2}$.
+\end{enumerate}
+
+\section{Conditional Tensor Corollary (\texttt{[T3]} Interface)}
+
+Theorem~12.1 of~\cite{openai2026euclidean} requires strictly positive rational masses $p_e$ and $q_e$. In \texttt{lean/EuclideanTensors/EuclideanPriceBridge.lean}, we encapsulate Theorem~4.3 (Hadamard $\mathrm{CAT}(0)$ completion) and Theorem~12.1 of~\cite{openai2026euclidean} within the explicit Lean structure \texttt{EuclideanPriceAxioms}, parameterized over positive rationals $r, q_1, q_2, q_3, q_4 \in \mathbb{Q}_{>0}$.
+
+\begin{corollary}[\texttt{[T3-Axiomatized-Interface]}]
+Assume \texttt{EuclideanPriceAxioms}. Then:
+\begin{enumerate}
+\item For any rational $r > 0$ and rational $s \in (0, 1)$ with $1 - rs^2 > 0$, setting $\alpha = 2r/(1-rs^2)$ and $(c_1, c_2, c_3) = (\alpha(1-s), \alpha s, 1 - \alpha s(1-s))$ with $c_3 > 0$, Theorem~12.1~\cite{openai2026euclidean} yields tensor conversion with positive rational weights $(c_1/H, c_2/H, c_3/H, 1/H)$ at every energy threshold $H' > H = (c_1+c_2+c_3+1)/(1+r)$ (\texttt{t3\_six\_party\_conversion\_of\_rat\_param}).
+\item At $r = 1/3$ (compatible with Section~13's fair-coin wire packing~\cite{openai2026euclidean}), weights $(2/9, 4/27, 59/135, 71/135)$ yield conversion for every $H' > 135/71$ (\texttt{t3\_six\_party\_conversion\_rat\_one\_third}, strictly tightening $31/16$), and $s = 79/200$ yields rational conversion for every $H' > 216300/113759 \approx 1.90138802$ (\texttt{t3\_six\_party\_conversion\_near\_opt\_one\_third}).
+\item As a standalone Theorem~12.1 instance at $r = 1$, positive rational weights $(6/7, 2/7, 9/28, 15/28)$ yield conversion for every $H' > 28/15$ (\texttt{t3\_six\_party\_conversion\_rat\_one\_standalone}).
+\end{enumerate}
+\end{corollary}
+
+\section{Formalization, Reproducibility, and Provenance}
+
+All Lean files live under \texttt{lean/EuclideanTensors/} (root entrypoint \texttt{lean/EuclideanTensors.lean}) and build under Lean \texttt{4.33.0-rc2} (commit \texttt{d8b18978322de05a8f3dba51ef03cf5461676c17}) with Mathlib revision \texttt{51e6992efd06126df61a496bebf8f49482a4e129}. Executing \texttt{lake exe cache get \&\& lake build EuclideanTensors \&\& lake env lean EuclideanTensors.lean} (or \texttt{lean/build.ps1} locally) compiles \texttt{CATZeroSubadditivity.lean}, \texttt{EuclideanPriceBridge.lean}, and \texttt{EuclideanTensors.lean} with zero errors, zero warnings, and zero \texttt{sorry}. Running \texttt{\#print axioms} across all 18 exported theorems confirms dependence exclusively on \texttt{[propext, Classical.choice, Quot.sound]}, with all \texttt{[T3]} assumptions confined to the explicit parameter \texttt{ax : EuclideanPriceAxioms}. Verbatim build and axiom output is recorded in \texttt{release/AUDIT\_LOG.md}.
+
+\paragraph{Provenance.} Numerical search over candidate motifs (\texttt{experiments/frontier\_a\_subadditivity.py}) and initial Lean 4 formalization were developed with AI assistance, followed by line-by-line adversarial refereeing against the OpenAI preprint~\cite{openai2026euclidean} and machine-checked recompilation of the final codebase.
+
+\begin{thebibliography}{1}
+\bibitem{openai2026euclidean}
+OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, November 24, 2026, \url{https://github.com/openai/math}.
+\end{thebibliography}
+
+\end{document}
