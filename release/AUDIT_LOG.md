@@ -1,7 +1,7 @@
 # Adversarial Referee Audit Log (`euclidean-tensors`)
 
 **Target commit / toolchain:** Lean `4.33.0-rc2` (`d8b18978322de05a8f3dba51ef03cf5461676c17`), Mathlib rev `51e6992efd06126df61a496bebf8f49482a4e129`  
-**Reference manuscript:** OpenAI, *Euclidean geometry in the asymptotic spectrum of tensors*, preprint, November 24, 2026 (`https://github.com/openai/math`: Corollary 3.4, Theorem 4.3, Lemma 4.4, Theorem 12.1, Lemma 12.2, Sections 13.2–13.3).  
+**Reference manuscript:** OpenAI, _Euclidean geometry in the asymptotic spectrum of tensors_, preprint, November 24, 2026 (`https://github.com/openai/math`: Corollary 3.4, Theorem 4.3, Lemma 4.4, Theorem 12.1, Lemma 12.2, Sections 13.2–13.3).  
 **Audited Lean files:**
 - [lean/EuclideanTensors/CATZeroSubadditivity.lean](../lean/EuclideanTensors/CATZeroSubadditivity.lean) (`[T1]`)
 - [lean/EuclideanTensors/EuclideanPriceBridge.lean](../lean/EuclideanTensors/EuclideanPriceBridge.lean) (`[T3]`)
